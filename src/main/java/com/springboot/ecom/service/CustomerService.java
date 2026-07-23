@@ -27,6 +27,8 @@ public class CustomerService {
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
 
+    private final String exceptionMessage = "Customer id Invalid";
+
     public Customer add(CustomerDto customerDto) {
         // Fetch User entity from dto
         User user = UserMapper.convertDtoToEntity(customerDto.username(), customerDto.password(), Role.CUSTOMER);
@@ -66,7 +68,7 @@ public class CustomerService {
     public CustomerRespDto getById(long id) {
         // If id is found, we return Dto
        Customer customer = customerRepository.fetchById(id)
-               .orElseThrow(()-> new ResourceNotFoundException("Customer id Invalid"));
+               .orElseThrow(()-> new ResourceNotFoundException(exceptionMessage));
 
        // Map Customer entity to dto
         return CustomerMapper.mapEntityToDto(customer);
@@ -75,7 +77,7 @@ public class CustomerService {
     public void delete(long id) {
         // Validate this id, to check if it exists
         Customer customer = customerRepository.fetchById(id)
-                .orElseThrow(()-> new ResourceNotFoundException("Customer id Invalid"));
+                .orElseThrow(()-> new ResourceNotFoundException(exceptionMessage));
 
         // In soft delete, we flip the isActive boolean from true to false
         customer.setActive(false);
@@ -88,7 +90,7 @@ public class CustomerService {
     public void deleteHard(long id) {
         // Validate this id, to check if it exists
         customerRepository.findById(id)
-                .orElseThrow(()-> new ResourceNotFoundException("Customer id Invalid"));
+                .orElseThrow(()-> new ResourceNotFoundException(exceptionMessage));
 
         // Now delete it from Db
         customerRepository.deleteById(id);
@@ -97,7 +99,7 @@ public class CustomerService {
     public void update(long id, @Valid CustomerDto customerDto) {
         // Validate this id, to check if it exists
         Customer customerDB = customerRepository.fetchById(id)  // This customerDb comes form the database having id.
-                .orElseThrow(()-> new ResourceNotFoundException("Customer id Invalid"));
+                .orElseThrow(()-> new ResourceNotFoundException(exceptionMessage));
 
         // Replace the fields of CustomerDB [old] with customerDto [New]
         customerDB.setName(customerDto.name());

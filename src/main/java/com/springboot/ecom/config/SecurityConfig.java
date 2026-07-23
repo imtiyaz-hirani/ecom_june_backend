@@ -1,5 +1,6 @@
 package com.springboot.ecom.config;
 
+import com.springboot.ecom.enums.Role;
 import com.springboot.ecom.service.MyUserSecurityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -38,16 +39,16 @@ public class SecurityConfig {
                         // Sign Up Insert user APIs
                         .requestMatchers(HttpMethod.POST, "/api/auth/add/admin").denyAll()
 
-                        .requestMatchers(HttpMethod.POST,"/api/executive/add").hasAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.POST,"/api/executive/add").hasAuthority(Role.ADMIN.toString())
                         .requestMatchers(HttpMethod.POST,"/api/customer/add").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/seller/add").hasAnyAuthority("ADMIN", "EXECUTIVE")
+                        .requestMatchers(HttpMethod.POST,"/api/seller/add").hasAnyAuthority(Role.ADMIN.toString(), Role.EXECUTIVE.toString())
 
                         // Seller API
-                        .requestMatchers("/api/seller/de-activate").hasAnyAuthority("SELLER", "ADMIN")
+                        .requestMatchers("/api/seller/de-activate").hasAnyAuthority("SELLER", Role.ADMIN.toString())
 
                         // Executive API
-                        .requestMatchers("/api/product/count/for-each-seller").hasAuthority("EXECUTIVE")
-                        .requestMatchers("/api/product/purchase/by-customer").hasAnyAuthority("EXECUTIVE", "CUSTOMER")
+                        .requestMatchers("/api/product/count/for-each-seller").hasAuthority(Role.EXECUTIVE.toString())
+                        .requestMatchers("/api/product/purchase/by-customer").hasAnyAuthority(Role.EXECUTIVE.toString(), "CUSTOMER")
 
                         .anyRequest().authenticated()
                 )
