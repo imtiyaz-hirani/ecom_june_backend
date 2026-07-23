@@ -50,8 +50,8 @@ public class JwtFilter extends OncePerRequestFilter {
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             // Fetch user details by username coming out of token
             UserDetails userDetails = myUserSecurityService.loadUserByUsername(username);
-
-            if (jwtUtility.validateToken(jwt, userDetails.getUsername())) { // if validation is successful
+            boolean isValid = jwtUtility.validateToken(jwt, userDetails.getUsername());
+            if (isValid) { // if validation is successful
                 // from here on we just pass on the user details to spring's filter
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

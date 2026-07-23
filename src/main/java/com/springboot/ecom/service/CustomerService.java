@@ -87,7 +87,7 @@ public class CustomerService {
 
     public void deleteHard(long id) {
         // Validate this id, to check if it exists
-        Customer customer = customerRepository.findById(id)
+        customerRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Customer id Invalid"));
 
         // Now delete it from Db

@@ -39,10 +39,9 @@ public class AuthController {
         // fetch user details to pass the role
         User user =  userService.getUserDetails(loggedInUsername);
         logger.info("User Details fetched from DB having role: {}", user.getRole() );
-        logger.info("Token Expiry {}", jwtUtility.extractExpiration(token).toString());
         return new TokenDto(
                 token,
-                jwtUtility.extractExpiration(token).toString(),
+                jwtUtility.extractExpiration(token),
                 user.getRole().toString()
         );
     }
