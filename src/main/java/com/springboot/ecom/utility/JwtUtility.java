@@ -3,6 +3,7 @@ package com.springboot.ecom.utility;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Base64;
@@ -14,7 +15,9 @@ import java.util.function.Function;
 @Component
 public class JwtUtility {
 
-    private String SECRET_KEY = "secret";
+    @Value("${jwt.secret_key}")
+    private String SECRET_KEY;
+
     private final long expiry_time= 1*24*60*60*1000;
 
     // Extracts the username from the token
